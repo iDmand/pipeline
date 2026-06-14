@@ -1,60 +1,32 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-function statusClass(status = '') {
-  const s = status.toLowerCase();
-  if (s.includes('pursu') || s.includes('invest') || s.includes('commit')) return 'status-pursuing';
-  if (s.includes('pass')) return 'status-pass';
-  if (s.includes('evaluat')) return 'status-evaluating';
-  return 'status-default';
-}
-
-function Conviction({ n = 0 }) {
-  return <span className="conviction" title={`Conviction ${n}/5`}>{'★'.repeat(n)}{'☆'.repeat(5 - n)}</span>;
-}
+import { Ic, Stars, Badge, ICONS, TYPES, STATUSES } from './ui';
 
 export default function PortalClient({ deals, meta, viewer }) {
   const router = useRouter();
+  const [selected, setSelected] = useState(null);
   const [query, setQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [active, setActive] = useState(null);
-
-  const statuses = useMemo(() => {
-    return ['All', ...Array.from(new Set(deals.map((d) => d.status).filter(Boolean)))];
-  }, [deals]);
+  const [typeF, setTypeF] = useState('all');
+  const [statusF, setStatusF] = useState([]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return deals.filter((d) => {
-      if (typeFilter !== 'All' && d.type !== typeFilter) return false;
-      if (statusFilter !== 'All' && d.status !== statusFilter) return false;
-      if (!q) return true;
-      const hay = [d.name, d.ticker, d.sector, d.thesis, d.geography, (d.tags || []).join(' ')]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
+      if (typeF !== 'all' && d.type !== typeF) return false;
+      if (statusF.length && !statusF.includes(d.status)) return false;
+      if (q) {
+        const hay = [d.name, d.ticker, d.sector, d.thesis, ...(d.tags || [])]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
-  }, [deals, query, typeFilter, statusFilter]);
+  }, [deals, query, typeF, statusF]);
 
-  const stats = useMemo(() => {
-    const evaluating = deals.filter((d) => (d.status || '').toLowerCase().includes('evaluating')).length;
-    const pursuing = deals.filter((d) => {
-      const s = (d.status || '').toLowerCase();
-      return s.includes('pursu') || s.includes('invest') || s.includes('commit');
-    }).length;
-    return {
-      total: deals.length,
-      public: deals.filter((d) => d.type === 'Public').length,
-      private: deals.filter((d) => d.type === 'Private').length,
-      evaluating,
-      pursuing,
-    };
-  }, [deals]);
-
-  async function logout() {
+  async function signOut() {
     await fetch('/api/auth/logout', { method: 'POST' });
     router.replace('/login');
     router.refresh();
@@ -62,219 +34,313 @@ export default function PortalClient({ deals, meta, viewer }) {
 
   return (
     <>
-      <header className="header">
-        <div className="header-inner">
-          <div className="brand">
-            <h1>{meta.fundName}</h1>
-            {meta.tagline && <p>{meta.tagline}</p>}
-          </div>
-          <div className="header-meta">
-            <span>{viewer}</span>
-            <button className="btn btn-ghost" onClick={logout}>
-              Sign out
-            </button>
-          </div>
-        </div>
-      </header>
+      <Header meta={meta} email={viewer} onSignOut={signOut} onAdmin={() => router.push('/admin')} />
 
-      <main className="container">
-        <div className="stats">
-          <div className="stat">
-            <div className="num">{stats.total}</div>
-            <div className="lbl">Opportunities</div>
-          </div>
-          <div className="stat">
-            <div className="num">{stats.public}</div>
-            <div className="lbl">Public</div>
-          </div>
-          <div className="stat">
-            <div className="num">{stats.private}</div>
-            <div className="lbl">Private</div>
-          </div>
-          <div className="stat">
-            <div className="num">{stats.evaluating}</div>
-            <div className="lbl">Evaluating now</div>
-          </div>
-          <div className="stat">
-            <div className="num">{stats.pursuing}</div>
-            <div className="lbl">Pursuing</div>
+      <div className="page dash">
+        <div className="dash-head">
+          <div>
+            <h2>The Pipeline</h2>
+            <div className="meta">
+              A live view of what I'm researching, pursuing, and passing on — updated continuously.
+            </div>
           </div>
         </div>
 
-        <div className="toolbar">
-          <input
-            className="search"
-            placeholder="Search by name, sector, thesis…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <div className="chips">
-            {['All', 'Public', 'Private'].map((t) => (
-              <span
-                key={t}
-                className={`chip ${typeFilter === t ? 'active' : ''}`}
-                onClick={() => setTypeFilter(t)}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+        <Stats deals={deals} />
+
+        <Toolbar
+          query={query}
+          setQuery={setQuery}
+          typeF={typeF}
+          setTypeF={setTypeF}
+          statusF={statusF}
+          setStatusF={setStatusF}
+        />
+
+        <div className="grid">
+          {filtered.length === 0 ? (
+            <div className="empty">
+              <span className="serif">No opportunities match</span>
+              Try clearing a filter or search term.
+            </div>
+          ) : (
+            filtered.map((d) => <DealCard key={d.id} deal={d} onOpen={setSelected} />)
+          )}
         </div>
+      </div>
 
-        <div className="toolbar">
-          <div className="chips">
-            {statuses.map((s) => (
-              <span
-                key={s}
-                className={`chip ${statusFilter === s ? 'active' : ''}`}
-                onClick={() => setStatusFilter(s)}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {filtered.length === 0 ? (
-          <div className="empty">No opportunities match your filters.</div>
-        ) : (
-          <div className="grid">
-            {filtered.map((d) => (
-              <div key={d.id || d.name} className="card" onClick={() => setActive(d)}>
-                <div className="card-top">
-                  <div>
-                    <p className="card-name">{d.name}</p>
-                    <p className="card-sub">
-                      {d.type === 'Public' && d.ticker ? `${d.ticker} · ` : ''}
-                      {d.sector}
-                    </p>
-                  </div>
-                  <div className="badges">
-                    <span className={`badge type-${(d.type || '').toLowerCase()}`}>{d.type}</span>
-                  </div>
-                </div>
-                <div className="badges">
-                  <span className={`badge ${statusClass(d.status)}`}>{d.status}</span>
-                </div>
-                <p className="thesis">{d.thesis}</p>
-                <div className="card-foot">
-                  <Conviction n={d.conviction || 0} />
-                  <span>{d.valuationOrCap || d.stage || ''}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </main>
-
-      {active && <DealModal deal={active} onClose={() => setActive(null)} />}
+      {selected && <DealModal deal={selected} onClose={() => setSelected(null)} />}
     </>
   );
 }
 
-function DealModal({ deal, onClose }) {
+function Header({ meta, email, onSignOut, onAdmin }) {
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">
-          ×
-        </button>
-        <h2>{deal.name}</h2>
-        <div className="badges">
-          <span className={`badge type-${(deal.type || '').toLowerCase()}`}>{deal.type}</span>
-          <span className={`badge ${statusClass(deal.status)}`}>{deal.status}</span>
+    <header className="hdr">
+      <div className="hdr-inner">
+        <div className="hdr-left">
+          <span className="glyph">
+            <i />
+            <i />
+          </span>
+          <div>
+            <div className="hdr-name">{meta.name}</div>
+            <div className="hdr-tag">{meta.tagline}</div>
+          </div>
+        </div>
+        <div className="hdr-right">
+          <button className="lnk-btn" onClick={onAdmin} title="Admin — access log">
+            <Ic d={ICONS.shield} w={14} /> Access log
+          </button>
+          <span className="hdr-email">
+            <b>{email}</b>
+          </span>
+          <button className="lnk-btn" onClick={onSignOut}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Stats({ deals }) {
+  const pub = deals.filter((d) => d.type === 'public').length;
+  const priv = deals.filter((d) => d.type === 'private').length;
+  const evaluating = deals.filter((d) => d.status === 'evaluating').length;
+  const pursuing = deals.filter((d) => d.status === 'pursuing').length;
+  const cards = [
+    { k: deals.length, l: 'Opportunities', accent: true },
+    { k: pub, l: 'Public' },
+    { k: priv, l: 'Private' },
+    { k: evaluating, l: 'Evaluating now' },
+    { k: pursuing, l: 'Pursuing' },
+  ];
+  return (
+    <div className="stats">
+      {cards.map((c, i) => (
+        <div key={i} className={`stat${c.accent ? ' accent' : ''}`}>
+          <div className="k tnum">{c.k}</div>
+          <div className="l">{c.l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Toolbar({ query, setQuery, typeF, setTypeF, statusF, setStatusF }) {
+  const typeChips = [
+    { key: 'all', label: 'All' },
+    { key: 'public', label: 'Public', dot: 'var(--clay)' },
+    { key: 'private', label: 'Private', dot: 'var(--purple-ink)' },
+  ];
+  const statusChips = [
+    { key: 'evaluating', label: 'Evaluating', dot: 'var(--eval-ink)' },
+    { key: 'pursuing', label: 'Evaluated — Pursuing', dot: 'var(--pursue-ink)' },
+    { key: 'pass', label: 'Evaluated — Pass', dot: 'var(--pass-ink)' },
+  ];
+  const toggleStatus = (k) =>
+    setStatusF(statusF.includes(k) ? statusF.filter((s) => s !== k) : [...statusF, k]);
+
+  return (
+    <div className="toolbar">
+      <div className="search">
+        <Ic d={ICONS.search} w={16} />
+        <input
+          placeholder="Search company, ticker, thesis…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+      <div className="chips">
+        <div className="chip-group">
+          {typeChips.map((c) => (
+            <button
+              key={c.key}
+              className={`chip${typeF === c.key ? ' on' : ''}`}
+              onClick={() => setTypeF(c.key)}
+            >
+              {c.dot && <span className="dot" style={{ background: c.dot }} />}
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <span className="chip-div" />
+        <div className="chip-group">
+          {statusChips.map((c) => (
+            <button
+              key={c.key}
+              className={`chip${statusF.includes(c.key) ? ' on' : ''}`}
+              onClick={() => toggleStatus(c.key)}
+            >
+              <span className="dot" style={{ background: c.dot }} />
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DealCard({ deal, onOpen }) {
+  const t = TYPES[deal.type];
+  const s = STATUSES[deal.status];
+  return (
+    <button className="card" onClick={() => onOpen(deal)}>
+      <div className="card-top">
+        <div className="card-id">
+          <div className="card-name">{deal.name}</div>
+          <div className="card-sub">
+            {deal.ticker} · {deal.sector}
+          </div>
+        </div>
+        <div className="card-badges">
+          {t && (
+            <Badge cls={t.cls} dot={t.dot}>
+              {t.label}
+            </Badge>
+          )}
+          {s && (
+            <Badge cls={s.cls} dot={s.dot}>
+              {s.short}
+            </Badge>
+          )}
+        </div>
+      </div>
+      <p className="card-thesis">{deal.thesis}</p>
+      <div className="card-foot">
+        <Stars value={deal.conviction} />
+        <div className="val">
+          <div className="vk">{deal.valuation}</div>
+          <div className="vl">{deal.valuationLabel}</div>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function DealModal({ deal, onClose }) {
+  useEffect(() => {
+    const h = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [onClose]);
+
+  if (!deal) return null;
+  const t = TYPES[deal.type];
+  const s = STATUSES[deal.status];
+  const meta = [
+    { l: deal.type === 'public' ? 'Ticker' : 'Round', v: deal.ticker },
+    { l: 'Sector', v: deal.sector },
+    { l: 'Geography', v: deal.geo },
+    { l: 'Stage', v: deal.stage },
+    { l: deal.valuationLabel, v: deal.valuation, serif: true },
+    { l: 'Check size', v: deal.check, serif: true },
+    {
+      l: 'Conviction',
+      v: (
+        <span className="modal-stars">
+          <Stars value={deal.conviction} />
+        </span>
+      ),
+    },
+    { l: 'Last updated', v: deal.updated },
+  ];
+
+  return (
+    <div
+      className="scrim"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="modal" role="dialog" aria-modal="true" aria-label={deal.name}>
+        <div className="modal-head">
+          <button className="modal-close" onClick={onClose} aria-label="Close">
+            <Ic d={ICONS.x} w={16} />
+          </button>
+          <div className="modal-eyebrow">
+            {t && (
+              <Badge cls={t.cls} dot={t.dot}>
+                {t.label}
+              </Badge>
+            )}
+            {s && (
+              <Badge cls={s.cls} dot={s.dot}>
+                {s.label}
+              </Badge>
+            )}
+          </div>
+          <h3>{deal.name}</h3>
+          <div className="modal-headsub">
+            {deal.ticker} · {deal.sector} · {deal.geo}
+          </div>
         </div>
 
-        <div className="meta-row">
-          {deal.type === 'Public' && deal.ticker && (
-            <div>
-              <span className="k">Ticker</span>
-              <span className="v">{deal.ticker}</span>
-            </div>
-          )}
-          <div>
-            <span className="k">Sector</span>
-            <span className="v">{deal.sector || '—'}</span>
+        <div className="modal-body">
+          <div className="meta-grid">
+            {meta.map((m, i) => (
+              <div className="meta-cell" key={i}>
+                <div className="ml">{m.l}</div>
+                <div className={`mv${m.serif ? ' serif' : ''}`}>{m.v}</div>
+              </div>
+            ))}
           </div>
-          {deal.geography && (
-            <div>
-              <span className="k">Geography</span>
-              <span className="v">{deal.geography}</span>
-            </div>
-          )}
-          {deal.stage && (
-            <div>
-              <span className="k">Stage</span>
-              <span className="v">{deal.stage}</span>
-            </div>
-          )}
-          {deal.valuationOrCap && (
-            <div>
-              <span className="k">Valuation</span>
-              <span className="v">{deal.valuationOrCap}</span>
-            </div>
-          )}
-          {deal.checkSize && (
-            <div>
-              <span className="k">Check / position</span>
-              <span className="v">{deal.checkSize}</span>
-            </div>
-          )}
-          <div>
-            <span className="k">Conviction</span>
-            <span className="v">
-              <Conviction n={deal.conviction || 0} />
-            </span>
+
+          <div className="sec">
+            <h4>Thesis</h4>
+            <p>{deal.thesis}</p>
           </div>
-          {deal.date && (
-            <div>
-              <span className="k">Last updated</span>
-              <span className="v">{deal.date}</span>
-            </div>
-          )}
-        </div>
 
-        {deal.thesis && (
-          <>
-            <div className="section-label">Thesis</div>
-            <p className="body">{deal.thesis}</p>
-          </>
-        )}
-
-        {deal.notes && (
-          <>
-            <div className="section-label">Notes</div>
-            <p className="body">{deal.notes}</p>
-          </>
-        )}
-
-        {deal.tags && deal.tags.length > 0 && (
-          <>
-            <div className="section-label">Tags</div>
-            <div className="taglist">
-              {deal.tags.map((t) => (
-                <span key={t} className="tag">
-                  {t}
-                </span>
+          {deal.notes && deal.notes.length > 0 && (
+            <div className="sec">
+              <h4>Notes</h4>
+              {deal.notes.map((n, i) => (
+                <p className="note" key={i}>
+                  {n}
+                </p>
               ))}
             </div>
-          </>
-        )}
+          )}
 
-        {deal.links && deal.links.length > 0 && (
-          <>
-            <div className="section-label">Links</div>
-            <ul className="linklist">
-              {deal.links.map((l) => (
-                <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer">
-                    {l.label || l.url} ↗
+          {deal.tags && deal.tags.length > 0 && (
+            <div className="sec">
+              <h4>Tags</h4>
+              <div className="tags">
+                {deal.tags.map((tg, i) => (
+                  <span className="tag" key={i}>
+                    {tg}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {deal.links && deal.links.length > 0 && (
+            <div className="sec" style={{ marginBottom: 0 }}>
+              <h4>External links</h4>
+              <div className="links">
+                {deal.links.map((l, i) => (
+                  <a
+                    className="extlink"
+                    key={i}
+                    href={l.href}
+                    target={l.href && l.href !== '#' ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (l.href === '#') e.preventDefault();
+                    }}
+                  >
+                    {l.label} <Ic d={ICONS.out} w={13} />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
