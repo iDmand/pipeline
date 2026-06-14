@@ -100,8 +100,9 @@ export default function LoginPage() {
       </form>
 
       <p className="login-legal">
-        {fund.name} · For prospective limited partners only. Figures shown are illustrative and do
-        not constitute an offer to sell or a solicitation of any security.
+        {fund.name} · For prospective limited partners only. Figures are approximate and drawn from
+        public reporting. This is not investment advice, nor an offer to sell or a solicitation of
+        any security.
       </p>
     </div>
   );
