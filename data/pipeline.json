@@ -1,259 +1,123 @@
 {
   "fund": {
-    "name": "Cormorant Capital",
-    "tagline": "Public markets & private bets — one working thesis.",
+    "name": "Investment Pipeline",
+    "tagline": "Public markets & private bets — what I'm evaluating now.",
     "owner": "demsky4me@gmail.com"
   },
   "deals": [
     {
-      "id": "axti",
-      "name": "AXT Inc.",
-      "ticker": "AXTI",
+      "id": "meta",
+      "name": "Meta Platforms",
+      "ticker": "META",
       "type": "public",
-      "sector": "Compound Semiconductors",
+      "sector": "Social / Digital Advertising & AI",
       "status": "evaluating",
-      "geo": "Fremont, CA",
-      "stage": "Public · Micro cap",
-      "valuation": "$182M",
-      "valuationLabel": "Mkt cap",
-      "check": "$300K target",
-      "conviction": 3,
-      "updated": "Jun 9, 2026",
-      "thesis": "Substrate maker levered to indium-phosphide demand from datacom optics and silicon-photonics interconnects. Trades near tangible book while the Dingxing capacity expansion finishes qualification — a cheap option on the AI networking buildout.",
-      "notes": [
-        "Spoke with IR 6/2 — InP yields are the swing factor; gallium-arsenide remains soft. Re-rate case needs two clean quarters of substrate qual wins.",
-        "Risk: China export-licensing overhang on raw gallium. Sizing small until the carve-out IPO of Tongmei clarifies the SOE relationship."
-      ],
-      "tags": ["Semiconductors", "AI networking", "Deep value", "Catalyst: Tongmei IPO"],
-      "links": [
-        { "label": "Company site", "href": "#" },
-        { "label": "Latest 10-Q", "href": "#" },
-        { "label": "Earnings call notes", "href": "#" }
-      ]
-    },
-    {
-      "id": "be",
-      "name": "Bloom Energy",
-      "ticker": "BE",
-      "type": "public",
-      "sector": "Distributed Power / Fuel Cells",
-      "status": "pursuing",
-      "geo": "San Jose, CA",
-      "stage": "Public · Mid cap",
-      "valuation": "$5.4B",
-      "valuationLabel": "Mkt cap",
-      "check": "$450K target",
-      "conviction": 4,
-      "updated": "Jun 11, 2026",
-      "thesis": "Solid-oxide fuel cells are becoming the fastest path to firm power for AI datacenters that can't wait on grid interconnect queues. Backlog and the new data-center framework agreements suggest the demand narrative is finally pulling through to gross margin.",
-      "notes": [
-        "Building a starter position. The datacenter-power thesis de-risks the historically lumpy order book — utilities are now a customer, not just a regulator.",
-        "Watch: hydrogen optionality is a free call; not in my numbers. Add on any margin-driven drawdown below ~$22."
-      ],
-      "tags": ["Clean energy", "Datacenter power", "Backlog inflection", "Conviction add"],
-      "links": [
-        { "label": "Company site", "href": "#" },
-        { "label": "Investor deck", "href": "#" },
-        { "label": "Q1 transcript", "href": "#" }
-      ]
-    },
-    {
-      "id": "indi",
-      "name": "indie Semiconductor",
-      "ticker": "INDI",
-      "type": "public",
-      "sector": "Automotive Silicon",
-      "status": "evaluating",
-      "geo": "Aliso Viejo, CA",
-      "stage": "Public · Small cap",
-      "valuation": "$640M",
-      "valuationLabel": "Mkt cap",
-      "check": "$250K target",
-      "conviction": 3,
-      "updated": "Jun 6, 2026",
-      "thesis": "Pure-play on ADAS and vehicle electrification content-per-car. A multi-billion design-win backlog should convert as 2026 model years ship, but the path to GAAP profitability keeps slipping. A story stock that needs execution, not vision.",
-      "notes": [
-        "Backlog is real; the question is conversion timing and dilution. Want one quarter of positive operating leverage before upsizing."
-      ],
-      "tags": ["Auto semis", "ADAS", "Backlog conversion", "Watchlist"],
-      "links": [
-        { "label": "Company site", "href": "#" },
-        { "label": "Latest 10-Q", "href": "#" }
-      ]
-    },
-    {
-      "id": "peri",
-      "name": "Perion Network",
-      "ticker": "PERI",
-      "type": "public",
-      "sector": "Digital Advertising",
-      "status": "pass",
-      "geo": "Tel Aviv, IL",
-      "stage": "Public · Small cap",
-      "valuation": "$410M",
+      "geo": "Menlo Park, CA",
+      "stage": "Public · Mega cap",
+      "valuation": "~$1.5T",
       "valuationLabel": "Mkt cap",
       "check": "—",
-      "conviction": 2,
-      "updated": "May 28, 2026",
-      "thesis": "Net-cash balance sheet and a buyback make the optics cheap, but the core search-advertising relationship that drove the model is structurally impaired. Cheapness alone isn't a thesis when the revenue base is eroding.",
-      "notes": [
-        "Passing for now. Value trap risk dominates — the Microsoft Bing concentration unwind isn't finished and management guidance keeps resetting lower."
-      ],
-      "tags": ["AdTech", "Value trap risk", "Customer concentration", "Pass"],
-      "links": [
-        { "label": "Company site", "href": "#" },
-        { "label": "Latest 10-Q", "href": "#" }
-      ]
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for Meta here.",
+      "notes": [],
+      "tags": ["Public", "AI", "Advertising"],
+      "links": [{ "label": "Investor relations", "href": "https://investor.atmeta.com" }]
     },
     {
-      "id": "tessellate",
-      "name": "Tessellate Robotics",
-      "ticker": "Series A",
-      "type": "private",
-      "sector": "Warehouse Automation",
-      "status": "pursuing",
-      "geo": "Pittsburgh, PA",
-      "stage": "Series A",
-      "valuation": "$48M post",
-      "valuationLabel": "Valuation",
-      "check": "$1.5M",
-      "conviction": 4,
-      "updated": "Jun 10, 2026",
-      "thesis": "Mobile picking robots sold as throughput-per-hour rather than hardware — a robotics-as-a-service model that aligns vendor and warehouse on the metric that matters. Three paid pilots converted to multi-year contracts this quarter.",
-      "notes": [
-        "Founder/CMU robotics pedigree; second-time founder ran fulfillment at a tier-1 3PL. Pilot-to-contract conversion is the cleanest signal in the deck.",
-        "Allocation open: $1.5M of a $12M round at $48M post. Co-leading with a robotics-focused seed fund I trust. Diligence call with two reference customers scheduled 6/16."
-      ],
-      "tags": ["Robotics", "RaaS", "Logistics", "Co-lead", "Allocation open"],
-      "links": [
-        { "label": "Data room", "href": "#" },
-        { "label": "Founder memo", "href": "#" },
-        { "label": "Company site", "href": "#" }
-      ]
+      "id": "now",
+      "name": "ServiceNow",
+      "ticker": "NOW",
+      "type": "public",
+      "sector": "Enterprise Software / AI Workflows",
+      "status": "evaluating",
+      "geo": "Santa Clara, CA",
+      "stage": "Public · Large cap",
+      "valuation": "~$105B",
+      "valuationLabel": "Mkt cap",
+      "check": "—",
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for ServiceNow here.",
+      "notes": [],
+      "tags": ["Public", "Enterprise SaaS", "AI"],
+      "links": [{ "label": "Investor relations", "href": "https://www.servicenow.com/company/investor-relations.html" }]
     },
     {
-      "id": "ledgerline",
-      "name": "Ledgerline",
-      "ticker": "Seed",
+      "id": "rvi",
+      "name": "Robinhood Ventures Fund I",
+      "ticker": "RVI",
+      "type": "public",
+      "sector": "Closed-End Fund / Private-Markets Access",
+      "status": "evaluating",
+      "geo": "Menlo Park, CA",
+      "stage": "Public · Closed-end fund",
+      "valuation": "~$658M",
+      "valuationLabel": "Fund size",
+      "check": "—",
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for RVI here. (NYSE-listed closed-end fund offering retail exposure to private companies; IPO'd Mar 2026.)",
+      "notes": [],
+      "tags": ["Public", "Closed-end fund", "Private-markets access"],
+      "links": [{ "label": "Fund page", "href": "https://robinhood.com/us/en/stocks/RVI/" }]
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "ticker": "Series D",
       "type": "private",
-      "sector": "SMB Fintech",
-      "status": "pass",
-      "geo": "Austin, TX",
-      "stage": "Seed",
-      "valuation": "$9M post",
+      "sector": "Fintech / Business Banking",
+      "status": "evaluating",
+      "geo": "San Francisco, CA",
+      "stage": "Series D",
+      "valuation": "$5.2B",
       "valuationLabel": "Valuation",
       "check": "—",
-      "conviction": 2,
-      "updated": "May 22, 2026",
-      "thesis": "Embedded working-capital lending for vertical SaaS platforms. Sharp founders and a clean product, but the unit economics depend on a balance-sheet model that competes with far better-capitalized incumbents at the worst possible point in the credit cycle.",
-      "notes": [
-        "Passing. Love the team, can't get comfortable with first-loss capital exposure pre-revenue. Asked to be kept warm for the priced A if they move to a marketplace model."
-      ],
-      "tags": ["Fintech", "Lending", "Credit risk", "Pass — keep warm"],
-      "links": [
-        { "label": "Pitch deck", "href": "#" },
-        { "label": "Company site", "href": "#" }
-      ]
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for Mercury here.",
+      "notes": [],
+      "tags": ["Private", "Fintech", "Banking"],
+      "links": [{ "label": "Company site", "href": "https://mercury.com" }]
     },
     {
-      "id": "cardea",
-      "name": "Cardea Bio",
-      "ticker": "Series B",
+      "id": "ayar",
+      "name": "Ayar Labs",
+      "ticker": "Series E",
       "type": "private",
-      "sector": "Molecular Diagnostics",
+      "sector": "Semiconductors / Optical Interconnect",
       "status": "evaluating",
-      "geo": "San Diego, CA",
-      "stage": "Series B",
-      "valuation": "$140M post",
+      "geo": "Santa Clara, CA",
+      "stage": "Series E",
+      "valuation": "$3.75B",
       "valuationLabel": "Valuation",
-      "check": "$3.0M",
-      "conviction": 4,
-      "updated": "Jun 8, 2026",
-      "thesis": "Graphene biosensor platform turning lab-grade molecular assays into point-of-care devices. The razor/razorblade reagent model and two pharma co-development deals give it a commercial spine most diagnostics startups lack at this stage.",
-      "notes": [
-        "Strong scientific moat; gating item is FDA pathway clarity for the first cleared assay. Reviewing the regulatory correspondence in the data room this week.",
-        "Allocation indicated at $3M of a $24M round. Pricing is full — need conviction the platform is a true picks-and-shovels play, not a single-assay bet."
-      ],
-      "tags": ["Biotech", "Diagnostics", "Platform", "FDA pathway", "Diligence"],
-      "links": [
-        { "label": "Data room", "href": "#" },
-        { "label": "Scientific memo", "href": "#" },
-        { "label": "Company site", "href": "#" }
-      ]
+      "check": "—",
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for Ayar Labs here.",
+      "notes": [],
+      "tags": ["Private", "Deep tech", "AI infrastructure"],
+      "links": [{ "label": "Company site", "href": "https://ayarlabs.com" }]
     },
     {
-      "id": "halogrid",
-      "name": "Halo Grid",
-      "ticker": "Series A",
+      "id": "openevidence",
+      "name": "OpenEvidence",
+      "ticker": "Series D",
       "type": "private",
-      "sector": "Grid Software / Climate",
-      "status": "pursuing",
-      "geo": "Boston, MA",
-      "stage": "Series A",
-      "valuation": "$52M post",
-      "valuationLabel": "Valuation",
-      "check": "$2.0M",
-      "conviction": 5,
-      "updated": "Jun 12, 2026",
-      "thesis": "Software that lets utilities squeeze 20–30% more capacity out of existing transmission lines through dynamic line rating — the cheapest megawatt on the grid. Regulatory tailwinds (FERC Order 1920) just made the buyer's case mandatory rather than optional.",
-      "notes": [
-        "Highest-conviction private name right now. Mandatory-adoption tailwind, signed utility contracts, and a founder who wrote the standard. Rare alignment of policy, product, and timing.",
-        "Allocation open: $2M of a $14M round at $52M post. Lead is a top-tier climate fund. This is the one I'd encourage co-investors to lean into."
-      ],
-      "tags": ["Climate", "Grid", "Regulatory tailwind", "High conviction", "Allocation open"],
-      "links": [
-        { "label": "Data room", "href": "#" },
-        { "label": "Founder memo", "href": "#" },
-        { "label": "FERC 1920 brief", "href": "#" }
-      ]
-    },
-    {
-      "id": "cedarbell",
-      "name": "Cedar & Bell",
-      "ticker": "Seed",
-      "type": "private",
-      "sector": "Consumer / Pantry CPG",
+      "sector": "Healthcare AI / Clinical Decision Support",
       "status": "evaluating",
-      "geo": "Brooklyn, NY",
-      "stage": "Seed",
-      "valuation": "$14M post",
+      "geo": "Cambridge, MA",
+      "stage": "Series D",
+      "valuation": "$12B",
       "valuationLabel": "Valuation",
-      "check": "$500K",
-      "conviction": 3,
-      "updated": "Jun 5, 2026",
-      "thesis": "Premium shelf-stable pantry brand with unusually strong repeat rates and a DTC-to-retail motion that's already landed two national grocery chains. The question is whether brand love translates to a venture-scale outcome or a great small business.",
-      "notes": [
-        "Repeat purchase and retail velocity are genuinely top-decile. Watching gross margin as they scale into retail and lose DTC pricing power."
-      ],
-      "tags": ["Consumer", "CPG", "Retail velocity", "Margin watch"],
-      "links": [
-        { "label": "Data room", "href": "#" },
-        { "label": "Company site", "href": "#" }
-      ]
-    },
-    {
-      "id": "sable",
-      "name": "Sable Security",
-      "ticker": "Series B",
-      "type": "private",
-      "sector": "Cybersecurity",
-      "status": "evaluating",
-      "geo": "Denver, CO",
-      "stage": "Series B",
-      "valuation": "$160M post",
-      "valuationLabel": "Valuation",
-      "check": "$3.5M",
-      "conviction": 3,
-      "updated": "Jun 7, 2026",
-      "thesis": "Non-human identity security — managing the secrets, tokens and machine credentials that now outnumber human logins 50-to-1. Fast-growing category, but a crowded one, and the round is priced for a clear category winner.",
-      "notes": [
-        "Net revenue retention is excellent and the category is real. Hesitation is valuation versus a field of well-funded competitors. Need a differentiated wedge story."
-      ],
-      "tags": ["Cybersecurity", "NHI", "Crowded category", "Valuation discipline"],
-      "links": [
-        { "label": "Data room", "href": "#" },
-        { "label": "Company site", "href": "#" }
-      ]
+      "check": "—",
+      "conviction": 0,
+      "updated": "Jun 14, 2026",
+      "thesis": "Add your thesis for OpenEvidence here.",
+      "notes": [],
+      "tags": ["Private", "Healthcare", "AI"],
+      "links": [{ "label": "Company site", "href": "https://www.openevidence.com" }]
     }
   ]
 }

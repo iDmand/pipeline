@@ -210,7 +210,11 @@ function DealCard({ deal, onOpen }) {
       </div>
       <p className="card-thesis">{deal.thesis}</p>
       <div className="card-foot">
-        <Stars value={deal.conviction} />
+        {deal.conviction > 0 ? (
+          <Stars value={deal.conviction} />
+        ) : (
+          <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>Unrated</span>
+        )}
         <div className="val">
           <div className="vk">{deal.valuation}</div>
           <div className="vl">{deal.valuationLabel}</div>
@@ -241,11 +245,14 @@ function DealModal({ deal, onClose }) {
     { l: 'Check size', v: deal.check, serif: true },
     {
       l: 'Conviction',
-      v: (
-        <span className="modal-stars">
-          <Stars value={deal.conviction} />
-        </span>
-      ),
+      v:
+        deal.conviction > 0 ? (
+          <span className="modal-stars">
+            <Stars value={deal.conviction} />
+          </span>
+        ) : (
+          'Unrated'
+        ),
     },
     { l: 'Last updated', v: deal.updated },
   ];
